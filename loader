@@ -57,6 +57,7 @@ local spgame = {
     ["Doors"] = {id = "06cf2bd31458e0c320f5f081824c7a68", keyless = false},
     ["Snipe For Animals"] = {id = "124edfbf94cab1a4c26bf96d86326de5", keyless = false},
     ["Huepik"] = {id = "01cba28aef14bfbbbbb1759bec21d21f", keyless = false},
+    ["Anime Pixel Legends"] = {id = "f598f74f54dc5d59026e1200bf00083f", keyless = false},
     ["Default"] = {id = "79fc8a8e991294cd55e7ee988da4b8c5", keyless = true},
 }
 
@@ -131,6 +132,8 @@ local function detectGame()
     elseif pid == 134649509355224 or pid == 133072784491447
         or game.GameId == 10776692342 then
         return "Snipe For Animals"
+    elseif pid == 127888232241302 or game.GameId == 10774764208 then 
+        return "Anime Pixel Legends"
     end
     return "Default"
 end
