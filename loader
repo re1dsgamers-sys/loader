@@ -58,6 +58,7 @@ local spgame = {
     ["Snipe For Animals"] = {id = "124edfbf94cab1a4c26bf96d86326de5", keyless = false},
     ["Huepik"] = {id = "01cba28aef14bfbbbbb1759bec21d21f", keyless = false},
     ["Anime Pixel Legends"] = {id = "f598f74f54dc5d59026e1200bf00083f", keyless = false},
+    ["Attack on Titan Revolution"] = {id = "636f47bdad7c03df36e9238cbadc5f20", keyless = false},
     ["Default"] = {id = "79fc8a8e991294cd55e7ee988da4b8c5", keyless = true},
 }
 
@@ -132,8 +133,15 @@ local function detectGame()
     elseif pid == 134649509355224 or pid == 133072784491447
         or game.GameId == 10776692342 then
         return "Snipe For Animals"
-    elseif pid == 127888232241302 or game.GameId == 10774764208 then 
+    elseif pid == 127888232241302 or game.GameId == 10774764208 then
         return "Anime Pixel Legends"
+    elseif pid == 13379208636 or pid == 13379349730 or pid == 13904207646
+        or pid == 14012874501 or pid == 14638336319 or pid == 14916516914
+        or pid == 14932214603 or pid == 15030367419 or pid == 15220308770
+        or pid == 15374465998 or pid == 15824912319 or pid == 17688739434
+        or pid == 112374853034490 or pid == 126678335159530 or pid == 15393224326
+        or pid == 15393230099 or game.GameId == 4658598196 then
+        return "Attack on Titan Revolution"
     end
     return "Default"
 end
