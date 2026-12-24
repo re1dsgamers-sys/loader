@@ -53,6 +53,7 @@ local spgame = {
     ["99 Nights in the Forest"] = {id = "5608e43c201375a9258c222f324abfa1", keyless = false},
     ["Blox Strike"] = {id = "60789613698589c1b6ddc8743b863e92", keyless = false},
     ["Testing"] = {id = "01d914a84a7820ad4557e6dfef622461", keyless = false},
+    ["Testing2"] = {id = "d57424c589270c193acb2152e95ac620", keyless = false},
     ["Forsaken"] = {id = "132ddb9c605467ff18000e688d71f7e3", keyless = false},
     ["Doors"] = {id = "06cf2bd31458e0c320f5f081824c7a68", keyless = false},
     ["Snipe For Animals"] = {id = "124edfbf94cab1a4c26bf96d86326de5", keyless = false},
@@ -146,11 +147,21 @@ local function detectGame()
     elseif pid == 134359460940511 or pid == 90835372604018
         or game.GameId == 10773435967 then
         return "Shinobi Origins"
+    elseif pid == 2753915549 or pid == 4442272183 or pid == 7449423635
+        or pid == 73902483975735 or pid == 76401440271920 or pid == 79091703265657
+        or pid == 85211729168715 or pid == 92968389658553 or pid == 95165932064349
+        or pid == 100117331123089 or pid == 101151419317285 or pid == 113741252407134
+        or pid == 114279672983750 or pid == 117896981438898 or pid == 122478697296975
+        or game.GameId == 994732206 then
+        return "Testing2"
     end
     return "Default"
 end
 
 local gameName = detectGame()
+if spgame[gameName].id == "" then
+    gameName = "Default"
+end
 local currentGame = spgame[gameName]
 local scriptId = currentGame.id
 local isKeyless = currentGame.keyless == true
