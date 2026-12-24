@@ -53,7 +53,7 @@ local spgame = {
     ["99 Nights in the Forest"] = {id = "5608e43c201375a9258c222f324abfa1", keyless = false},
     ["Blox Strike"] = {id = "60789613698589c1b6ddc8743b863e92", keyless = false},
     ["Testing"] = {id = "01d914a84a7820ad4557e6dfef622461", keyless = false},
-    ["Testing2"] = {id = "d57424c589270c193acb2152e95ac620", keyless = false},
+    ["Testing2"] = {id = "d57424c589270c193acb2152e95ac620", keyless = false, noActor = true},
     ["Forsaken"] = {id = "132ddb9c605467ff18000e688d71f7e3", keyless = false},
     ["Doors"] = {id = "06cf2bd31458e0c320f5f081824c7a68", keyless = false},
     ["Snipe For Animals"] = {id = "124edfbf94cab1a4c26bf96d86326de5", keyless = false},
@@ -172,7 +172,7 @@ local actorGet = rawget(getfenv(0), "getactors") or rawget(getfenv(0), "get_acto
 local hasActors = typeof(actorRun) == "function" and typeof(actorGet) == "function"
 
 local function findActor()
-    if not hasActors then return nil end
+    if not hasActors or currentGame.noActor then return nil end
     local ok, list = pcall(actorGet)
     if not ok or type(list) ~= "table" then return nil end
     for _, a in ipairs(list) do
