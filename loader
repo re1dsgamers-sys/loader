@@ -112,7 +112,7 @@ local function detectGame()
         or pid == 16331598816 or pid == 16331600459 or pid == 16456370330
         or pid == 16581637217 or pid == 16581648071 or pid == 17757592456
         or pid == 71039363739363 or pid == 92458008626219 or pid == 97204747083036
-        or pid == 111661204337143 then
+        or pid == 111661204337143 or pid == 118889133905297 then
         return "Testing"
     elseif pid == 70595076397764 or pid == 75364289796924 or pid == 76687220566327
         or pid == 84731941097645 or pid == 86299871106535 or pid == 101836176558619
