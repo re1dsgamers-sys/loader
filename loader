@@ -340,36 +340,41 @@ local function runKeyless()
 end
 
 local Theme = {
-    Background = Color3.fromRGB(10, 16, 28),
-    Sidebar = Color3.fromRGB(14, 23, 40),
-    Border = Color3.fromRGB(42, 66, 102),
-    Accent = Color3.fromRGB(78, 160, 255),
-    AccentHover = Color3.fromRGB(112, 182, 255),
-    AccentGlow = Color3.fromRGB(165, 215, 255),
-    Text = Color3.fromRGB(255, 255, 255),
-    Muted = Color3.fromRGB(188, 208, 235),
-    Placeholder = Color3.fromRGB(135, 162, 200),
-    Input = Color3.fromRGB(16, 27, 46),
-    InputFocus = Color3.fromRGB(24, 40, 66),
-    ElementBorder = Color3.fromRGB(54, 86, 130),
-    Dialog = Color3.fromRGB(34, 62, 104),
-    TitleBarLine = Color3.fromRGB(36, 58, 90),
-    Error = Color3.fromRGB(255, 90, 90),
-    Snow = Color3.fromRGB(240, 248, 255),
-    Frost = Color3.fromRGB(196, 228, 255)
+    Background = Color3.fromRGB(12, 12, 12),
+    BgTop = Color3.fromRGB(18, 18, 18),
+    Section = Color3.fromRGB(44, 44, 44),
+    Border = Color3.fromRGB(38, 38, 38),
+    Accent = Color3.fromRGB(236, 236, 236),
+    AccentText = Color3.fromRGB(16, 16, 16),
+    Text = Color3.fromRGB(236, 236, 236),
+    Muted = Color3.fromRGB(143, 143, 143),
+    Placeholder = Color3.fromRGB(94, 94, 94),
+    Input = Color3.fromRGB(28, 28, 28),
+    InputFocus = Color3.fromRGB(36, 36, 36),
+    ElementBorder = Color3.fromRGB(38, 38, 38),
+    Button = Color3.fromRGB(58, 58, 58),
+    ButtonHover = Color3.fromRGB(74, 74, 74),
+    PremiumTop = Color3.fromRGB(255, 221, 110),
+    PremiumBottom = Color3.fromRGB(245, 160, 45),
+    PremiumText = Color3.fromRGB(44, 27, 0),
+    Snow = Color3.fromRGB(236, 236, 236),
+    Frost = Color3.fromRGB(143, 143, 143)
 }
+local WINDOW_T = 0.12
+local PANEL_T = 0.62
 
 local isMobile = UserInputService.TouchEnabled
 local FONT = Enum.Font.BuilderSansMedium
-local FONT_BOLD = Enum.Font.BuilderSansBold
-local FONT_TITLE = Enum.Font.FredokaOne
+local FONT_BOLD = Enum.Font.BuilderSansMedium
+local FONT_TITLE = Enum.Font.BuilderSansBold
 local MAIN_SIZE = isMobile and UDim2.new(0, 420, 0, 250) or UDim2.new(0, 600, 0, 350)
 local SHADOW_SIZE = isMobile and UDim2.new(0, 420, 0, 250) or UDim2.new(0, 600, 0, 350)
 local SUCCESS_SIZE = isMobile and UDim2.new(0, 360, 0, 260) or UDim2.new(0, 520, 0, 360)
 local SIDEBAR_WIDTH = isMobile and 120 or 170
 local pad = isMobile and 16 or 32
 local btnHeight = isMobile and 30 or 40
-local RADIUS = UDim.new(0, 4)
+local RADIUS = UDim.new(0, 5)
+local PANEL_RADIUS = UDim.new(0, 10)
 
 local yKey = isMobile and 78 or 136
 local yLogin = isMobile and 116 or 188
@@ -423,16 +428,8 @@ local function notify(title, msg, time)
         ClipsDescendants = true,
         BackgroundTransparency = 0.3
     }, {
-        new("UICorner", {CornerRadius = UDim.new(0, 4)}),
-        new("UIStroke", {Color = Theme.Border, Thickness = 1, Transparency = 0.5}),
-        new("Frame", {
-            Name = "TimerBar",
-            BackgroundColor3 = Theme.AccentGlow,
-            BackgroundTransparency = 0.75,
-            Position = UDim2.new(0, 0, 1, -2),
-            Size = UDim2.new(1, 0, 0, 2),
-            BorderSizePixel = 0
-        }),
+        new("UICorner", {CornerRadius = PANEL_RADIUS}),
+        new("UIStroke", {Color = Theme.Border, Thickness = 1, Transparency = 0.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}),
         new("TextLabel", {
             Name = "Title",
             BackgroundTransparency = 1,
@@ -441,7 +438,7 @@ local function notify(title, msg, time)
             Font = FONT_BOLD,
             Text = title or "Notification",
             TextColor3 = Theme.Text,
-            TextSize = 13,
+            TextSize = 14,
             TextXAlignment = Enum.TextXAlignment.Left,
             TextTransparency = 1
         }),
@@ -452,19 +449,17 @@ local function notify(title, msg, time)
             Size = UDim2.new(1, -26, 0, 20),
             Font = FONT,
             Text = msg or "",
-            TextColor3 = Theme.Text,
+            TextColor3 = Theme.Muted,
             TextSize = 12,
             TextXAlignment = Enum.TextXAlignment.Left,
             TextTransparency = 1
         })
     })
 
-    tween(card, {Size = UDim2.new(1, 0, 0, 60), BackgroundTransparency = 0}, 0.4, Enum.EasingStyle.Exponential)
+    tween(card, {Size = UDim2.new(1, 0, 0, 60), BackgroundTransparency = 0.05}, 0.4, Enum.EasingStyle.Exponential)
 
     local titleLabel = card:FindFirstChild("Title")
     local descLabel = card:FindFirstChild("Desc")
-    local accentBar = card:FindFirstChild("AccentBar")
-    local timerBar = card:FindFirstChild("TimerBar")
     local stroke = card:FindFirstChild("UIStroke")
 
     task.delay(0.15, function()
@@ -477,21 +472,9 @@ local function notify(title, msg, time)
             tween(descLabel, {TextTransparency = 0}, 0.35, Enum.EasingStyle.Exponential)
         end
     end)
-    task.delay(0.1, function()
-        if accentBar and accentBar.Parent then
-            tween(accentBar, {Size = UDim2.new(0, 3, 1, 0)}, 0.6, Enum.EasingStyle.Exponential)
-        end
-    end)
     if stroke then
         tween(stroke, {Transparency = 0}, 0.4, Enum.EasingStyle.Exponential)
     end
-
-    task.delay(0.4, function()
-        if timerBar and timerBar.Parent then
-            local info = TweenInfo.new(duration - 0.4, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut)
-            TweenService:Create(timerBar, info, {Size = UDim2.new(0, 0, 0, 2)}):Play()
-        end
-    end)
 
     task.delay(duration, function()
         if card and card.Parent then
@@ -501,10 +484,6 @@ local function notify(title, msg, time)
             if descLabel and descLabel.Parent then
                 tween(descLabel, {TextTransparency = 1}, 0.2)
             end
-            if accentBar and accentBar.Parent then
-                tween(accentBar, {Size = UDim2.new(0, 3, 0, 0), BackgroundTransparency = 1}, 0.25)
-            end
-
             task.wait(0.12)
 
             if card and card.Parent then
@@ -593,7 +572,7 @@ local shadow = new("Frame", {
 local mainFrame = new("Frame", {
     Name = "MainFrame",
     Parent = screenGui,
-    BackgroundColor3 = Theme.Background,
+    BackgroundColor3 = Color3.new(1, 1, 1),
     Position = UDim2.new(0.5, 0, 0.5, 20),
     Size = UDim2.new(0, 0, 0, 0),
     AnchorPoint = Vector2.new(0.5, 0.5),
@@ -601,34 +580,24 @@ local mainFrame = new("Frame", {
     BackgroundTransparency = 1,
     ZIndex = 1
 }, {
-    new("UICorner", {CornerRadius = UDim.new(0, 6)}),
+    new("UICorner", {CornerRadius = PANEL_RADIUS}),
     new("UIStroke", {Color = Theme.Border, Thickness = 1, Transparency = 1}),
     new("UIGradient", {
         Rotation = 90,
-        Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(176, 196, 222))
+        Color = ColorSequence.new(Theme.BgTop, Theme.Background)
     })
 })
 
 local sidebar = new("Frame", {
     Name = "Sidebar",
     Parent = mainFrame,
-    BackgroundColor3 = Theme.Sidebar,
     Size = UDim2.new(0, SIDEBAR_WIDTH, 1, 0),
     BorderSizePixel = 0,
     BackgroundTransparency = 1
 }, {
-    new("UICorner", {CornerRadius = UDim.new(0, 6)}),
-    new("Frame", {
-        Name = "Filler",
-        BackgroundColor3 = Theme.Sidebar,
-        Position = UDim2.new(1, -6, 0, 0),
-        Size = UDim2.new(0, 6, 1, 0),
-        BorderSizePixel = 0,
-        BackgroundTransparency = 1
-    }),
     new("Frame", {
         Name = "Divider",
-        BackgroundColor3 = Theme.TitleBarLine,
+        BackgroundColor3 = Theme.Border,
         Position = UDim2.new(1, -1, 0, 0),
         Size = UDim2.new(0, 1, 1, 0),
         BorderSizePixel = 0,
@@ -652,7 +621,7 @@ local avatarContainer = new("Frame", {
         ImageTransparency = 1
     }, {
         new("UICorner", {CornerRadius = UDim.new(1, 0)}),
-        new("UIStroke", {Color = Theme.Accent, Thickness = 2, Transparency = 1})
+        new("UIStroke", {Color = Theme.Border, Thickness = 1, Transparency = 1})
     })
 })
 
@@ -683,7 +652,7 @@ local titleLabel = new("TextLabel", {
     Font = FONT_TITLE,
     Text = "",
     TextColor3 = Theme.Text,
-    TextSize = isMobile and 22 or 32,
+    TextSize = isMobile and 20 or 28,
     TextXAlignment = Enum.TextXAlignment.Left
 })
 
@@ -708,16 +677,16 @@ local function smallText(text, y, size)
         Size = UDim2.new(1, -pad * 2, 0, 14),
         Font = FONT_BOLD,
         Text = text,
-        TextColor3 = Theme.Placeholder,
+        TextColor3 = Theme.Muted,
         TextSize = size,
         TextXAlignment = Enum.TextXAlignment.Left,
         TextTransparency = 1
     })
 end
 
-local keyCaption = smallText("LICENSE KEY", yKey - (isMobile and 15 or 19), isMobile and 10 or 12)
+local keyCaption = smallText("License Key", yKey - (isMobile and 16 or 20), isMobile and 11 or 14)
 local footerLabel = smallText("Your key is saved after the first check", isMobile and 226 or 318, isMobile and 10 or 12)
-footerLabel.Font = FONT
+footerLabel.TextColor3 = Theme.Placeholder
 
 local function buildInput(placeholder, yPos, isPassword)
     local container = new("Frame", {
@@ -729,8 +698,9 @@ local function buildInput(placeholder, yPos, isPassword)
         BackgroundTransparency = 1
     }, {
         new("UICorner", {CornerRadius = RADIUS}),
-        new("UIStroke", {Color = Theme.ElementBorder, Thickness = 1, Transparency = 1})
+        new("UIStroke", {Color = Theme.ElementBorder, Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border})
     })
+    local outline = container:FindFirstChildOfClass("UIStroke")
 
     local input = new("TextBox", {
         Parent = container,
@@ -740,7 +710,7 @@ local function buildInput(placeholder, yPos, isPassword)
         Font = FONT,
         Text = "",
         PlaceholderText = placeholder,
-        PlaceholderColor3 = Theme.Placeholder,
+        PlaceholderColor3 = Theme.Muted,
         TextColor3 = Theme.Text,
         TextSize = isMobile and 11 or 13,
         TextXAlignment = Enum.TextXAlignment.Left,
@@ -762,22 +732,26 @@ local function buildInput(placeholder, yPos, isPassword)
             ZIndex = 2
         })
         input.TextTransparency = 1
-        input:GetPropertyChangedSignal("Text"):Connect(function()
-            mask.Text = string.rep("\226\128\162", #input.Text)
-        end)
+        local function paintMask()
+            local empty = input.Text == ""
+            mask.Text = empty and placeholder or string.rep("\226\128\162", #input.Text)
+            mask.TextColor3 = empty and Theme.Muted or Theme.Text
+        end
+        paintMask()
+        input:GetPropertyChangedSignal("Text"):Connect(paintMask)
     end
 
     input.Focused:Connect(function()
-        tween(container, {BackgroundColor3 = Theme.InputFocus}, 0.25, Enum.EasingStyle.Exponential)
+        tween(outline, {Color = Theme.Accent}, 0.15)
     end)
     input.FocusLost:Connect(function()
-        tween(container, {BackgroundColor3 = Theme.Input}, 0.35, Enum.EasingStyle.Exponential)
+        tween(outline, {Color = Theme.ElementBorder}, 0.2)
     end)
 
     return input, container, mask
 end
 
-local keyInput, keyInputContainer, keyMask = buildInput("Enter your key", yKey, true)
+local keyInput, keyInputContainer, keyMask = buildInput("Paste your key here", yKey, true)
 
 local function showKey(visible)
     keyInput.TextTransparency = visible and 0 or 1
@@ -794,7 +768,7 @@ local eyeBtn = new("ImageButton", {
     Size = UDim2.new(0, 20, 0, 20),
     AnchorPoint = Vector2.new(0, 0.5),
     Image = EYE_CLOSED,
-    ImageColor3 = Theme.Accent,
+    ImageColor3 = Theme.Muted,
     ImageTransparency = 1,
     ScaleType = Enum.ScaleType.Fit,
     AutoButtonColor = false,
@@ -802,10 +776,10 @@ local eyeBtn = new("ImageButton", {
 })
 
 eyeBtn.MouseEnter:Connect(function()
-    tween(eyeBtn, {ImageColor3 = Theme.AccentGlow}, 0.2, Enum.EasingStyle.Exponential)
+    tween(eyeBtn, {ImageColor3 = Theme.Text}, 0.2, Enum.EasingStyle.Exponential)
 end)
 eyeBtn.MouseLeave:Connect(function()
-    tween(eyeBtn, {ImageColor3 = Theme.Accent}, 0.2, Enum.EasingStyle.Exponential)
+    tween(eyeBtn, {ImageColor3 = Theme.Muted}, 0.2, Enum.EasingStyle.Exponential)
 end)
 
 local keyVisible = false
@@ -826,27 +800,27 @@ local function buildButton(text, yPos, isPrimary, side)
     end
     local btn = new("TextButton", {
         Parent = content,
-        BackgroundColor3 = isPrimary and Theme.Accent or Theme.Input,
+        BackgroundColor3 = isPrimary and Theme.Accent or Theme.Button,
         Position = pos,
         Size = size,
         AutoButtonColor = false,
         Text = text,
         Font = FONT_BOLD,
-        TextColor3 = Theme.Text,
+        TextColor3 = isPrimary and Theme.AccentText or Theme.Text,
         TextSize = isMobile and 12 or 15,
         BackgroundTransparency = 1,
         TextTransparency = 1,
         ClipsDescendants = true
     }, {
         new("UICorner", {CornerRadius = RADIUS}),
-        not isPrimary and new("UIStroke", {Color = Theme.ElementBorder, Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}) or nil
+        not isPrimary and new("UIStroke", {Color = Theme.ButtonHover, Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}) or nil
     })
 
     btn.MouseEnter:Connect(function()
         if isPrimary then
             tween(btn, {BackgroundTransparency = 0.15}, 0.2, Enum.EasingStyle.Exponential)
         else
-            tween(btn, {BackgroundColor3 = Theme.InputFocus}, 0.2, Enum.EasingStyle.Exponential)
+            tween(btn, {BackgroundColor3 = Theme.ButtonHover}, 0.18)
         end
     end)
 
@@ -854,25 +828,26 @@ local function buildButton(text, yPos, isPrimary, side)
         if isPrimary then
             tween(btn, {BackgroundTransparency = 0}, 0.25, Enum.EasingStyle.Exponential)
         else
-            tween(btn, {BackgroundColor3 = Theme.Input}, 0.25, Enum.EasingStyle.Exponential)
+            tween(btn, {BackgroundColor3 = Theme.Button}, 0.3)
         end
     end)
 
     return btn
 end
 
-local loginBtn = buildButton("Check Key", yLogin, true)
-local getKeyBtn = buildButton("Get Key (Free)", yRow, false, "left")
-local buyBtn = buildButton("", yRow, true, "right")
-
-buyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-buyBtn.TextColor3 = Color3.fromRGB(52, 32, 0)
-buyBtn.Text = "Buy Premium"
+local loginBtn = buildButton("Check Key", yLogin, false)
+local getKeyBtn = buildButton("Get Key (Free)", yRow, true, "left")
+local buyBtn = buildButton("Buy Premium", yRow, true, "right")
+buyBtn.BackgroundColor3 = Color3.new(1, 1, 1)
+buyBtn.TextColor3 = Theme.PremiumText
+buyBtn.Font = FONT_TITLE
+getKeyBtn.Font = FONT_TITLE
+loginBtn.Font = FONT_TITLE
 
 new("UIGradient", {
     Parent = buyBtn,
     Rotation = 90,
-    Color = ColorSequence.new(Color3.fromRGB(255, 221, 110), Color3.fromRGB(245, 160, 45))
+    Color = ColorSequence.new(Theme.PremiumTop, Theme.PremiumBottom)
 })
 
 local buyShine = new("Frame", {
@@ -902,7 +877,7 @@ end)
 local scanBar = new("Frame", {
     Name = "ScanBar",
     Parent = loginBtn,
-    BackgroundColor3 = Theme.AccentGlow,
+    BackgroundColor3 = Theme.Accent,
     BackgroundTransparency = 1,
     Position = UDim2.new(-0.3, 0, 0, 0),
     Size = UDim2.new(0.3, 0, 1, 0),
@@ -914,7 +889,7 @@ local scanBar = new("Frame", {
 
 local discordBtn = new("TextButton", {
     Parent = sidebar,
-    BackgroundColor3 = Theme.Dialog,
+    BackgroundColor3 = Theme.Input,
     BackgroundTransparency = 1,
     Position = UDim2.new(0, isMobile and 8 or 12, 1, isMobile and -34 or -44),
     Size = UDim2.new(1, isMobile and -16 or -24, 0, isMobile and 26 or 32),
@@ -925,7 +900,8 @@ local discordBtn = new("TextButton", {
     AutoButtonColor = false,
     TextTransparency = 1
 }, {
-    new("UICorner", {CornerRadius = RADIUS})
+    new("UICorner", {CornerRadius = RADIUS}),
+    new("UIStroke", {Color = Theme.ElementBorder, Thickness = 1, Transparency = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border})
 })
 
 local function getExecutor()
@@ -960,18 +936,19 @@ local function sideText(text, y, height, font, size, color)
     })
 end
 
-sideText(me.DisplayName, isMobile and 52 or 90, isMobile and 15 or 20, FONT_BOLD, isMobile and 13 or 17, Theme.Text)
-sideText("@" .. me.Name, isMobile and 67 or 110, isMobile and 12 or 16, FONT, isMobile and 10 or 13, Theme.Placeholder)
+sideText(me.DisplayName, isMobile and 52 or 90, isMobile and 15 or 20, FONT_BOLD, isMobile and 13 or 16, Theme.Text)
+sideText("@" .. me.Name, isMobile and 67 or 110, isMobile and 12 or 16, FONT, isMobile and 10 or 13, Theme.Muted)
 
 local rowHeight = isMobile and 20 or 28
 local infoCard = new("Frame", {
     Parent = sideInfo,
-    BackgroundColor3 = Theme.Input,
+    BackgroundColor3 = Theme.Section,
+    BackgroundTransparency = PANEL_T,
     Position = UDim2.new(0, isMobile and 8 or 12, 0, isMobile and 88 or 140),
     Size = UDim2.new(1, isMobile and -16 or -24, 0, rowHeight * 3),
     BorderSizePixel = 0
 }, {
-    new("UICorner", {CornerRadius = RADIUS}),
+    new("UICorner", {CornerRadius = PANEL_RADIUS}),
     new("UIStroke", {Color = Theme.ElementBorder, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border})
 })
 
@@ -987,10 +964,10 @@ local function infoRow(index, name, value)
         BackgroundTransparency = 1,
         Position = UDim2.new(0, 8, 0, 0),
         Size = UDim2.new(0.5, -8, 1, 0),
-        Font = FONT_TITLE,
+        Font = FONT,
         Text = name,
         TextColor3 = Theme.Muted,
-        TextSize = isMobile and 12 or 16,
+        TextSize = isMobile and 11 or 14,
         TextXAlignment = Enum.TextXAlignment.Left
     })
     return new("TextLabel", {
@@ -1000,7 +977,7 @@ local function infoRow(index, name, value)
         Size = UDim2.new(0.6, -8, 1, 0),
         Font = FONT_BOLD,
         Text = value,
-        TextColor3 = Theme.AccentGlow,
+        TextColor3 = Theme.Text,
         TextSize = isMobile and 10 or 13,
         TextXAlignment = Enum.TextXAlignment.Right,
         TextTruncate = Enum.TextTruncate.AtEnd
@@ -1010,11 +987,24 @@ end
 infoRow(1, "Executor", getExecutor())
 local keyTimeLabel = infoRow(2, "Time Left", "--")
 local gameLabel = infoRow(3, "Game", shownName)
-gameLabel.Position = UDim2.new(0, isMobile and 42 or 56, 0, 0)
-gameLabel.Size = UDim2.new(1, isMobile and -50 or -64, 1, 0)
-gameLabel.TextWrapped = true
-gameLabel.TextScaled = true
-new("UITextSizeConstraint", {Parent = gameLabel, MaxTextSize = isMobile and 10 or 13, MinTextSize = 7})
+local gameLeft = isMobile and 36 or 42
+gameLabel.Position = UDim2.new(0, gameLeft, 0, 0)
+gameLabel.Size = UDim2.new(1, -gameLeft - 8, 1, 0)
+local gameWide = SIDEBAR_WIDTH - (isMobile and 16 or 24) - gameLeft - 8
+local gameFits = false
+for size = isMobile and 10 or 13, isMobile and 8 or 11, -1 do
+    local bounds = game:GetService("TextService"):GetTextSize(shownName, size, FONT_BOLD, Vector2.new(1000, 100))
+    if bounds.X <= gameWide then
+        gameLabel.TextSize = size
+        gameFits = true
+        break
+    end
+end
+if not gameFits then
+    gameLabel.TextWrapped = true
+    gameLabel.TextScaled = true
+    new("UITextSizeConstraint", {Parent = gameLabel, MaxTextSize = isMobile and 10 or 13, MinTextSize = 7})
+end
 local function setTimeLeft(value)
     keyTimeLabel.Text = value
 end
@@ -1147,10 +1137,10 @@ local function startSnow()
 end
 
 discordBtn.MouseEnter:Connect(function()
-    tween(discordBtn, {BackgroundTransparency = 0.2}, 0.25, Enum.EasingStyle.Exponential)
+    tween(discordBtn, {BackgroundColor3 = Theme.InputFocus}, 0.18)
 end)
 discordBtn.MouseLeave:Connect(function()
-    tween(discordBtn, {BackgroundTransparency = 0}, 0.3, Enum.EasingStyle.Exponential)
+    tween(discordBtn, {BackgroundColor3 = Theme.Input}, 0.3)
 end)
 
 local function openDiscord()
@@ -1294,7 +1284,7 @@ local function checkKey(key, isAuto)
             if scanBar and scanBar.Parent then
                 scanBar.BackgroundTransparency = 1
             end
-            tween(loginBtn, {BackgroundTransparency = 0, BackgroundColor3 = Theme.Accent}, 0.2)
+            tween(loginBtn, {BackgroundTransparency = 0, BackgroundColor3 = Theme.Button}, 0.2)
             notify("Connection Error", "Could not reach the key server. Try again.", 4)
             authInProgress = false
             return
@@ -1311,7 +1301,7 @@ local function checkKey(key, isAuto)
             if scanBar and scanBar.Parent then
                 scanBar.BackgroundTransparency = 1
             end
-            tween(loginBtn, {BackgroundTransparency = 0, BackgroundColor3 = Theme.Accent}, 0.2)
+            tween(loginBtn, {BackgroundTransparency = 0, BackgroundColor3 = Theme.Button}, 0.2)
 
             local code = status.code
             local expired = code == "KEY_EXPIRED"
@@ -1400,9 +1390,9 @@ if isKeyless then
 end
 
 task.spawn(function()
-    tween(shadow, {BackgroundTransparency = 0.5, Position = UDim2.new(0.5, 0, 0.5, 6), Size = SHADOW_SIZE}, 0.6, Enum.EasingStyle.Exponential)
+    tween(shadow, {Position = UDim2.new(0.5, 0, 0.5, 6), Size = SHADOW_SIZE}, 0.6, Enum.EasingStyle.Exponential)
 
-    tween(mainFrame, {BackgroundTransparency = 0, Position = UDim2.new(0.5, 0, 0.5, 0)}, 0.5, Enum.EasingStyle.Exponential)
+    tween(mainFrame, {BackgroundTransparency = WINDOW_T, Position = UDim2.new(0.5, 0, 0.5, 0)}, 0.5, Enum.EasingStyle.Exponential)
     local mainStroke = mainFrame:FindFirstChild("UIStroke")
     if mainStroke then
         tween(mainStroke, {Transparency = 0}, 0.5, Enum.EasingStyle.Exponential)
@@ -1411,16 +1401,10 @@ task.spawn(function()
 
     task.wait(0.25)
 
-    tween(sidebar, {BackgroundTransparency = 0}, 0.45, Enum.EasingStyle.Exponential)
     local divider = sidebar:FindFirstChild("Divider")
     if divider then
         tween(divider, {BackgroundTransparency = 0}, 0.5, Enum.EasingStyle.Exponential)
     end
-    local filler = sidebar:FindFirstChild("Filler")
-    if filler then
-        tween(filler, {BackgroundTransparency = 0}, 0.45, Enum.EasingStyle.Exponential)
-    end
-
     task.wait(0.12)
 
     local avatar = avatarContainer:FindFirstChild("Avatar")
@@ -1435,6 +1419,7 @@ task.spawn(function()
     task.wait(0.06)
 
     tween(discordBtn, {BackgroundTransparency = 0, TextTransparency = 0}, 0.4, Enum.EasingStyle.Exponential)
+    tween(discordBtn:FindFirstChildOfClass("UIStroke"), {Transparency = 0}, 0.4, Enum.EasingStyle.Exponential)
     tween(sideInfo, {GroupTransparency = 0}, 0.45, Enum.EasingStyle.Exponential)
     winterDecor.Visible = true
     startSnow()
@@ -1459,6 +1444,7 @@ task.spawn(function()
     task.wait(0.12)
 
     tween(loginBtn, {BackgroundTransparency = 0, TextTransparency = 0}, 0.35, Enum.EasingStyle.Exponential)
+    tween(loginBtn:FindFirstChildOfClass("UIStroke"), {Transparency = 0}, 0.35, Enum.EasingStyle.Exponential)
 
     task.spawn(function()
         task.wait(0.2)
