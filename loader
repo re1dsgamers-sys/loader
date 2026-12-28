@@ -60,16 +60,25 @@ local spgame = {
     ["Huepik"] = {id = "01cba28aef14bfbbbbb1759bec21d21f", keyless = false},
     ["Anime Pixel Legends"] = {id = "f598f74f54dc5d59026e1200bf00083f", keyless = false},
     ["Attack on Titan Revolution"] = {id = "636f47bdad7c03df36e9238cbadc5f20", keyless = false},
-    ["Shinobi Origins"] = {id = "b6a36b79c2e3a4f26bb61127addc8921", keyless = false},
+    ["Shinobi Origins"] = {id = "b6a36b79c2e3a4f26bb61127addc8921", keyless = false, noActor = true},
+    ["Testing3"] = {id = "4b25d748bfe3a62284d299f77086d6cb", keyless = false, noActor = true},
     ["Default"] = {id = "79fc8a8e991294cd55e7ee988da4b8c5", keyless = true},
 }
 
+local placeName = ""
+
 local function detectGame()
     local pid = game.PlaceId
-    local ok, info = pcall(function()
-        return game:GetService("MarketplaceService"):GetProductInfo(pid)
-    end)
+    local ok, info
+    for _ = 1, 3 do
+        ok, info = pcall(function()
+            return game:GetService("MarketplaceService"):GetProductInfo(pid)
+        end)
+        if ok then break end
+        task.wait(0.3)
+    end
     local gameName = ok and type(info) == "table" and tostring(info.Name) or ""
+    placeName = gameName:match("^%s*(.-)%s*$")
 
     if gameName:upper():find("RIVALS") then
         return "Rivals"
@@ -112,7 +121,7 @@ local function detectGame()
         or pid == 16331598816 or pid == 16331600459 or pid == 16456370330
         or pid == 16581637217 or pid == 16581648071 or pid == 17757592456
         or pid == 71039363739363 or pid == 92458008626219 or pid == 97204747083036
-        or pid == 111661204337143 or pid == 118889133905297 then
+        or pid == 111661204337143 then
         return "Testing"
     elseif pid == 70595076397764 or pid == 75364289796924 or pid == 76687220566327
         or pid == 84731941097645 or pid == 86299871106535 or pid == 101836176558619
@@ -154,6 +163,9 @@ local function detectGame()
         or pid == 114279672983750 or pid == 117896981438898 or pid == 122478697296975
         or game.GameId == 994732206 then
         return "Testing2"
+    elseif pid == 142823291 or pid == 335132309 or pid == 636649648
+        or pid == 80469437126309 or game.GameId == 66654135 then
+        return "Testing3"
     end
     return "Default"
 end
@@ -163,6 +175,7 @@ if spgame[gameName].id == "" then
     gameName = "Default"
 end
 local currentGame = spgame[gameName]
+local shownName = placeName ~= "" and placeName or (gameName == "Default" and "Universal" or gameName:find("^Testing") and "This Game" or gameName)
 local scriptId = currentGame.id
 local isKeyless = currentGame.keyless == true
 sdk.script_id = scriptId
@@ -996,7 +1009,12 @@ end
 
 infoRow(1, "Executor", getExecutor())
 local keyTimeLabel = infoRow(2, "Time Left", "--")
-infoRow(3, "Game", gameName == "Default" and "Universal" or tostring(gameName))
+local gameLabel = infoRow(3, "Game", shownName)
+gameLabel.Position = UDim2.new(0, isMobile and 42 or 56, 0, 0)
+gameLabel.Size = UDim2.new(1, isMobile and -50 or -64, 1, 0)
+gameLabel.TextWrapped = true
+gameLabel.TextScaled = true
+new("UITextSizeConstraint", {Parent = gameLabel, MaxTextSize = isMobile and 10 or 13, MinTextSize = 7})
 local function setTimeLeft(value)
     keyTimeLabel.Text = value
 end
@@ -1374,7 +1392,7 @@ if isKeyless then
     setTimeLeft("Keyless")
     task.spawn(function()
         task.wait(0.8)
-        notify("Keyless", gameName .. " is Keyless for a Week", 3)
+        notify("Keyless", shownName .. " is Keyless for a Week", 3)
         loginBtn.Text = "Loading..."
         task.wait(1.2)
         finishAndLoad(runKeyless)
