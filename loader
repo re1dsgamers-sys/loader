@@ -1,5 +1,115 @@
 repeat task.wait() until game:IsLoaded()
 
+local function blockedExecutor()
+    for _, get in pairs({identifyexecutor or false, getexecutorname or false, whatexecutor or false}) do
+        if typeof(get) == "function" then
+            local ok, name = pcall(get)
+            local clean = ok and tostring(name):lower():gsub("[^%w]", "") or ""
+            if clean:find("jjsploit", 1, true) then
+                return "JJSploit"
+            elseif clean:find("wearedevs", 1, true) or clean:find("^wrd") then
+                return "JJSploit / WeAreDevs"
+            end
+        end
+    end
+    return nil
+end
+
+local function showBlocked(name)
+    task.spawn(function()
+        for _ = 1, 10 do
+            local sent = pcall(function()
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = name .. " is not supported",
+                    Text = "Please Use Real, Madium or Velocity",
+                    Duration = 20
+                })
+            end)
+            if sent then break end
+            task.wait(1)
+        end
+    end)
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "PhantomBlocked"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.DisplayOrder = 9999
+
+    local card = Instance.new("Frame")
+    card.AnchorPoint = Vector2.new(0.5, 0.5)
+    card.Position = UDim2.new(0.5, 0, 0.5, 0)
+    card.Size = UDim2.new(1, -32, 0, 196)
+    card.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+    card.BackgroundTransparency = 0.05
+    card.BorderSizePixel = 0
+    card.Parent = gui
+    local limit = Instance.new("UISizeConstraint")
+    limit.MaxSize = Vector2.new(440, 196)
+    limit.Parent = card
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = card
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(38, 38, 38)
+    stroke.Parent = card
+
+    local function line(text, y, height, font, size, color)
+        local label = Instance.new("TextLabel")
+        label.BackgroundTransparency = 1
+        label.Position = UDim2.new(0, 20, 0, y)
+        label.Size = UDim2.new(1, -40, 0, height)
+        label.Font = font
+        label.Text = text
+        label.TextColor3 = color
+        label.TextSize = size
+        label.TextWrapped = true
+        label.Parent = card
+    end
+    line(name .. " is not supported", 20, 26, Enum.Font.BuilderSansBold, 20, Color3.fromRGB(236, 236, 236))
+    line("It gets people banned", 48, 20, Enum.Font.BuilderSansMedium, 15, Color3.fromRGB(143, 143, 143))
+    line("Please Use Real, Madium or Velocity", 80, 28, Enum.Font.BuilderSansBold, 19, Color3.fromRGB(255, 221, 110))
+
+    local close = Instance.new("TextButton")
+    close.AnchorPoint = Vector2.new(0.5, 1)
+    close.Position = UDim2.new(0.5, 0, 1, -20)
+    close.Size = UDim2.new(1, -40, 0, 38)
+    close.BackgroundColor3 = Color3.fromRGB(236, 236, 236)
+    close.BorderSizePixel = 0
+    close.Font = Enum.Font.BuilderSansBold
+    close.Text = "Close"
+    close.TextColor3 = Color3.fromRGB(16, 16, 16)
+    close.TextSize = 16
+    close.Parent = card
+    local closeCorner = Instance.new("UICorner")
+    closeCorner.CornerRadius = UDim.new(0, 5)
+    closeCorner.Parent = close
+    close.MouseButton1Click:Connect(function()
+        gui:Destroy()
+    end)
+
+    local places = {
+        function() return game:GetService("CoreGui") end,
+        function() return gethui() end,
+        function() return game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui", 10) end
+    }
+    for _, place in ipairs(places) do
+        local ok = pcall(function()
+            local parent = place()
+            local old = parent:FindFirstChild("PhantomBlocked")
+            if old then old:Destroy() end
+            gui.Parent = parent
+        end)
+        if ok and gui.Parent then return end
+    end
+end
+
+local blocked = blockedExecutor()
+if blocked then
+    showBlocked(blocked)
+    return
+end
+
 local sdk
 for _ = 1, 3 do
     local ok, lib = pcall(function()
