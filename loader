@@ -190,7 +190,28 @@ local function getPlaceName()
     return ""
 end
 
-local currentGame = games[game.GameId]
+local function findGame()
+    for _ = 1, 50 do
+        if game.GameId ~= 0 then break end
+        task.wait(0.1)
+    end
+    if games[game.GameId] then
+        return games[game.GameId]
+    end
+    for _ = 1, 2 do
+        local ok, body = pcall(function()
+            return game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. string.format("%d", game.PlaceId) .. "/universe")
+        end)
+        local id = ok and tonumber(tostring(body):match('"universeId":%s*(%d+)'))
+        if id then
+            return games[id]
+        end
+        task.wait(0.3)
+    end
+    return nil
+end
+
+local currentGame = findGame()
 if not currentGame or currentGame.id == "" then
     currentGame = universal
 end
