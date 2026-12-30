@@ -160,7 +160,7 @@ local games = {
     [9792947201] = {name = "SlimeRNG", id = "7a8b76f35bce8a800da3cd7aad830bcd"},
     [4871329703] = {name = "TypeSoul", id = "5f6af3cb21fee478aa17493db9e1853b"},
     [6739698191] = {name = "Violence District", id = "b788ceefa4a0c32bd78003c2d3618109"},
-    [7326934954] = {name = "99 Nights in the Forest", id = "5608e43c201375a9258c222f324abfa1"},
+    [7326934954] = {name = "99 Nights in the Forest", id = "ffdc329a88dc6eda44e7a9c5f5d3a737"},
     [7633926880] = {name = "Blox Strike", id = "60789613698589c1b6ddc8743b863e92"},
     [4777817887] = {name = "Testing", id = "01d914a84a7820ad4557e6dfef622461"},
     [994732206] = {name = "Testing2", id = "d57424c589270c193acb2152e95ac620", noActor = true},
