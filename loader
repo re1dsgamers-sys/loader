@@ -1403,7 +1403,7 @@ if isKeyless then
     setTimeLeft("Keyless")
     task.spawn(function()
         task.wait(0.8)
-        notify("Keyless", shownName .. " is Keyless for a Week", 3)
+        notify("Universal", "No script for this game yet. Opening Universal, no key needed", 4)
         loginBtn.Text = "Loading..."
         task.wait(1.2)
         finishAndLoad(runKeyless)
